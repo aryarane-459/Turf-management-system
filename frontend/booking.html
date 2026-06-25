@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Turf — TurfBook</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand"><span class="brand-icon">⚽</span> TurfBook</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li><a href="/turfs.html" class="nav-link">Browse Turfs</a></li>
+        <li id="navBookings"><a href="/my-bookings.html" class="nav-link">My Bookings</a></li>
+        <li id="navLogout"><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="container" style="max-width:700px">
+      <div class="page-header">
+        <h1>Confirm Booking</h1>
+        <p>Review your selection and confirm your booking</p>
+      </div>
+
+      <div id="bookingContent">
+        <div class="loading-inline"><div class="spinner-sm"></div> Loading booking details...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Confirm Booking</h3>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+        <button class="btn btn-primary" id="modalConfirm">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/bookings.js"></script>
+</body>
+</html>

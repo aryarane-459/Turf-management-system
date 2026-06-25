@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings — TurfBook</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand"><span class="brand-icon">⚽</span> TurfBook</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/turfs.html" class="nav-link">Browse Turfs</a></li>
+        <li id="navBookings"><a href="/my-bookings.html" class="nav-link active">My Bookings</a></li>
+        <li id="navAdmin" class="hidden"><a href="/admin-dashboard.html" class="nav-link">Admin</a></li>
+        <li id="navLogout"><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="container">
+      <div class="page-header">
+        <h1>My Bookings</h1>
+        <p>View and manage your turf bookings</p>
+      </div>
+
+      <div id="bookingsList">
+        <div class="loading-inline"><div class="spinner-sm"></div> Loading bookings...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div class="modal-overlay" id="cancelModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Cancel Booking</h3>
+        <button class="modal-close" id="cancelModalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to cancel this booking? This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="cancelModalNo">Keep Booking</button>
+        <button class="btn btn-danger" id="cancelModalYes">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/bookings.js"></script>
+</body>
+</html>

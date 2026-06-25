@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TurfBook — Book Your Perfect Turf</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand">
+        <span class="brand-icon">⚽</span> TurfBook
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li><a href="/" class="nav-link active">Home</a></li>
+        <li><a href="/turfs.html" class="nav-link">Browse Turfs</a></li>
+        <li id="navBookings" class="hidden"><a href="/my-bookings.html" class="nav-link">My Bookings</a></li>
+        <li id="navAdmin" class="hidden"><a href="/admin-dashboard.html" class="nav-link">Admin</a></li>
+        <li id="navLogin"><a href="/login.html" class="nav-link btn-nav">Login</a></li>
+        <li id="navAdminLogin"><a href="/admin-login.html" class="nav-link">Admin Login</a></li>
+        <li id="navRegister"><a href="/register.html" class="nav-link">Register</a></li>
+        <li id="navLogout" class="hidden"><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Book Your Perfect Turf</h1>
+      <p>Find and reserve premium sports turfs near you. Football, cricket, tennis — play your game, your way.</p>
+      <div class="hero-actions">
+        <a href="/turfs.html" class="btn btn-white btn-lg">Browse Turfs</a>
+        <a href="/register.html" class="btn btn-accent btn-lg">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="page-wrapper">
+    <div class="container">
+      <div class="page-header text-center">
+        <h2>Why Choose TurfBook?</h2>
+        <p>Simple, fast, and reliable turf booking experience</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="card-body text-center">
+            <div style="font-size:3rem;margin-bottom:1rem">🏟️</div>
+            <h3 class="card-title">Premium Turfs</h3>
+            <p class="card-text">Access a wide range of well-maintained sports turfs with top-quality facilities.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body text-center">
+            <div style="font-size:3rem;margin-bottom:1rem">📅</div>
+            <h3 class="card-title">Easy Booking</h3>
+            <p class="card-text">Select your preferred date and time slot. Book in seconds with instant confirmation.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body text-center">
+            <div style="font-size:3rem;margin-bottom:1rem">✅</div>
+            <h3 class="card-title">Secure & Reliable</h3>
+            <p class="card-text">No double bookings. Every slot is verified and your reservation is guaranteed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Turfs -->
+  <section class="page-wrapper" style="background:white;padding:3rem 0">
+    <div class="container">
+      <div class="page-header flex-between">
+        <div>
+          <h2>Featured Turfs</h2>
+          <p>Popular turfs available for booking</p>
+        </div>
+        <a href="/turfs.html" class="btn btn-outline">View All</a>
+      </div>
+      <div id="featuredTurfs" class="grid grid-3">
+        <div class="loading-inline"><div class="spinner-sm"></div> Loading turfs...</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 TurfBook. All rights reserved. | Book smarter, play harder.</p>
+  </footer>
+
+  <!-- Loading & Toast -->
+  <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    // Load featured turfs on homepage
+    document.addEventListener('DOMContentLoaded', async () => {
+      Auth.updateNavbar();
+
+      try {
+        const res = await API.get('/turfs');
+        const turfs = res.data.turfs.slice(0, 3);
+        const container = document.getElementById('featuredTurfs');
+
+        if (turfs.length === 0) {
+          container.innerHTML = '<div class="empty-state"><div class="icon">🏟️</div><p>No turfs available yet. Check back soon!</p></div>';
+          return;
+        }
+
+        container.innerHTML = turfs.map(turf => `
+          <div class="card">
+            <div class="card-img">⚽</div>
+            <div class="card-body">
+              <h3 class="card-title">${turf.name}</h3>
+              <p class="card-text">📍 ${turf.location}</p>
+              <p class="card-text">${turf.description.substring(0, 80)}...</p>
+              <div class="card-price">₹${turf.pricePerHour}/hr</div>
+            </div>
+            <div class="card-footer">
+              <a href="/turf-details.html?id=${turf._id}" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        document.getElementById('featuredTurfs').innerHTML =
+          '<div class="alert alert-error">Failed to load turfs. Please try again.</div>';
+      }
+    });
+  </script>
+</body>
+</html>

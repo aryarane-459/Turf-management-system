@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — TurfBook</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand"><span class="brand-icon">⚽</span> TurfBook Admin</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li><a href="/admin-dashboard.html" class="nav-link active">Dashboard</a></li>
+        <li id="navLogout"><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <nav>
+        <a href="#" class="nav-link active" data-tab="dashboard">📊 Dashboard</a>
+        <a href="#" class="nav-link" data-tab="turfs">🏟️ Manage Turfs</a>
+        <a href="#" class="nav-link" data-tab="slots">📅 Manage Slots</a>
+        <a href="#" class="nav-link" data-tab="bookings">📋 All Bookings</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+      <!-- Dashboard Tab -->
+      <div id="tab-dashboard" class="tab-content active">
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <p>Overview of your turf booking system</p>
+        </div>
+        <div class="stats-grid" id="statsGrid">
+          <div class="loading-inline"><div class="spinner-sm"></div></div>
+        </div>
+      </div>
+
+      <!-- Turfs Tab -->
+      <div id="tab-turfs" class="tab-content">
+        <div class="page-header flex-between">
+          <div>
+            <h1>Manage Turfs</h1>
+            <p>Add, edit, or remove turfs</p>
+          </div>
+          <button class="btn btn-primary" id="addTurfBtn">+ Add Turf</button>
+        </div>
+        <div id="adminTurfsList">
+          <div class="loading-inline"><div class="spinner-sm"></div></div>
+        </div>
+      </div>
+
+      <!-- Slots Tab -->
+      <div id="tab-slots" class="tab-content">
+        <div class="page-header flex-between">
+          <div>
+            <h1>Manage Slots</h1>
+            <p>Create available time slots for turfs</p>
+          </div>
+          <button class="btn btn-primary" id="addSlotBtn">+ Add Slot</button>
+        </div>
+        <div id="adminSlotsList">
+          <div class="loading-inline"><div class="spinner-sm"></div></div>
+        </div>
+      </div>
+
+      <!-- Bookings Tab -->
+      <div id="tab-bookings" class="tab-content">
+        <div class="page-header">
+          <h1>All Bookings</h1>
+          <p>Review and manage user bookings</p>
+        </div>
+        <div id="adminBookingsList">
+          <div class="loading-inline"><div class="spinner-sm"></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Turf Modal -->
+  <div class="modal-overlay" id="turfModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="turfModalTitle">Add Turf</h3>
+        <button class="modal-close" data-close="turfModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="turfForm">
+          <input type="hidden" id="turfId">
+          <div class="form-group">
+            <label class="form-label" for="turfName">Turf Name</label>
+            <input type="text" id="turfName" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="turfLocation">Location</label>
+            <input type="text" id="turfLocation" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="turfDescription">Description</label>
+            <textarea id="turfDescription" class="form-control" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="turfPrice">Price per Hour (₹)</label>
+            <input type="number" id="turfPrice" class="form-control" min="0" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="turfImages">Image URLs (comma separated)</label>
+            <input type="text" id="turfImages" class="form-control" placeholder="https://...">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close="turfModal">Cancel</button>
+        <button class="btn btn-primary" id="saveTurfBtn">Save Turf</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slot Modal -->
+  <div class="modal-overlay" id="slotModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Time Slot</h3>
+        <button class="modal-close" data-close="slotModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="slotForm">
+          <div class="form-group">
+            <label class="form-label" for="slotTurfId">Select Turf</label>
+            <select id="slotTurfId" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="slotDate">Date</label>
+            <input type="date" id="slotDate" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="slotStartTime">Start Time</label>
+            <input type="time" id="slotStartTime" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="slotEndTime">End Time</label>
+            <input type="time" id="slotEndTime" class="form-control" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close="slotModal">Cancel</button>
+        <button class="btn btn-primary" id="saveSlotBtn">Create Slot</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Action Modal -->
+  <div class="modal-overlay" id="bookingActionModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="bookingActionTitle">Booking Action</h3>
+        <button class="modal-close" data-close="bookingActionModal">&times;</button>
+      </div>
+      <div class="modal-body" id="bookingActionBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close="bookingActionModal">Cancel</button>
+        <button class="btn btn-primary" id="bookingActionConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
