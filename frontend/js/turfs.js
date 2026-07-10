@@ -90,7 +90,11 @@ const TurfsPage = {
       .map(
         (turf) => `
       <div class="card">
-        <div class="card-img">⚽</div>
+        <div class="card-img"> <img
+    src="${turf.images && turf.images.length ? turf.images[0] : 'https://via.placeholder.com/400x250?text=No+Image'}"
+    alt="${turf.name}"
+    class="turf-image"
+  ></div>
         <div class="card-body">
           <h3 class="card-title">${turf.name}</h3>
           <p class="card-text">📍 ${turf.location}</p>
@@ -127,7 +131,16 @@ const TurfsPage = {
             </div>
           </div>
           <div class="container page-wrapper">
-            <div class="turf-detail-img">⚽</div>
+                  <div class="turf-detail-img">
+                  <img
+    src="${
+      turf.images && turf.images.length > 0
+        ? turf.images[0]
+        : 'https://via.placeholder.com/900x400?text=No+Image'
+    }"
+    alt="${turf.name}"
+  >
+                  </div>
             <p class="mb-3">${turf.description}</p>
 
             <div class="section">
