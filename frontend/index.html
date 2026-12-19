@@ -1,141 +1,330 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TurfBook — Book Your Perfect Turf</title>
+  <title>Turfly — Your Game. Your Ground. Your Time.</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="container">
-      <a href="/" class="navbar-brand">
-        <span class="brand-icon">⚽</span> TurfBook
+
+<body class="home-page">
+  <!-- Ambient Floating Green Lighting -->
+  <div class="ambient-orb ambient-orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb-2" aria-hidden="true"></div>
+
+  <!-- Glass Navigation Bar (Matched to Reference Header) -->
+  <header class="home-navbar" id="homeNavbar">
+    <div class="home-container home-nav-inner">
+      <!-- Left: Circular Icon + Brand -->
+      <a href="/home" class="home-brand">
+        <span class="home-brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </span>
+        <span class="brand-text">TurfBooking</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-      <ul class="navbar-nav" id="navbarNav">
-        <li><a href="/" class="nav-link active">Home</a></li>
-        <li><a href="/turfs.html" class="nav-link">Browse Turfs</a></li>
-        <li id="navBookings" class="hidden"><a href="/my-bookings.html" class="nav-link">My Bookings</a></li>
-        <li id="navAdmin" class="hidden"><a href="/admin-dashboard.html" class="nav-link">Admin</a></li>
-        <li id="navLogin"><a href="/login.html" class="nav-link btn-nav">Login</a></li>
-        <li id="navAdminLogin"><a href="/admin-login.html" class="nav-link">Admin Login</a></li>
-        <li id="navRegister"><a href="/register.html" class="nav-link">Register</a></li>
-        <li id="navLogout" class="hidden"><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
+
+      <button class="home-menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">☰</button>
+
+      <!-- Center: Dark Rounded Pill Navigation -->
+      <ul class="home-nav-links" id="navbarNav">
+        <li>
+          <a href="/home" class="home-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+            </svg>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="/turfs.html" class="home-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <span>Search</span>
+          </a>
+        </li>
+        <li><a href="#about" class="home-nav-link"><span>About</span></a></li>
+        <li><a href="#contact" class="home-nav-link"><span>Contact</span></a></li>
+        <li id="navAdmin" class="hidden"><a href="/admin-dashboard.html" class="home-nav-link"><span>Admin</span></a>
+        </li>
       </ul>
-    </div>
-  </nav>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-content">
-      <h1>Book Your Perfect Turf</h1>
-      <p>Find and reserve premium sports turfs near you. Football, cricket, tennis — play your game, your way.</p>
-      <div class="hero-actions">
-        <a href="/turfs.html" class="btn btn-white btn-lg">Browse Turfs</a>
-        <a href="/register.html" class="btn btn-accent btn-lg">Get Started</a>
+      <!-- Right: Circular User Avatar -->
+      <div class="home-nav-actions">
+        <a href="/account.html" class="nav-avatar-btn" id="navUserAvatar" title="Profile" aria-label="Profile">U</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cinematic Hero Section (Uses existing /images/login-banner.jpg) -->
+  <section class="hero-cinema" id="hero">
+    <div class="hero-bg-media" id="heroBg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-grid-lines" aria-hidden="true"></div>
+
+    <div class="home-container hero-content">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        <span>Live Slot Availability</span>
+      </div>
+
+      <h1 class="hero-title">
+        YOUR GAME.<br>
+        <span class="neon-text">YOUR GROUND.</span><br>
+        YOUR TIME.
+      </h1>
+
+      <p class="hero-subtitle">
+        Discover premium sports turfs, find your perfect time slot and get ready to play.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="/turfs.html" class="neon-btn neon-btn-cta">Explore Turfs</a>
+        <a href="#featured-turfs" class="neon-btn neon-btn-login">Book Now ↓</a>
+      </div>
+
+      <!-- Floating Glassmorphism Search Panel -->
+      <div class="hero-search-panel">
+        <form id="heroSearchForm" class="search-panel-grid">
+          <div class="search-field">
+            <label for="filterLocation">Location</label>
+            <select id="filterLocation">
+              <option value="">All Locations</option>
+              <option value="Andheri">Andheri</option>
+              <option value="Bandra">Bandra</option>
+              <option value="Powai">Powai</option>
+              <option value="Juhu">Juhu</option>
+              <option value="Lower Parel">Lower Parel</option>
+            </select>
+          </div>
+
+          <div class="search-field">
+            <label for="filterSport">Sport</label>
+            <select id="filterSport">
+              <option value="">All Sports</option>
+              <option value="Football">Football</option>
+              <option value="Cricket">Cricket</option>
+              <option value="Tennis">Tennis</option>
+            </select>
+          </div>
+
+          <div class="search-field">
+            <label for="filterDate">Date</label>
+            <input type="date" id="filterDate" title="Select Date">
+          </div>
+
+          <button type="submit" class="neon-btn neon-btn-cta search-submit-btn">Search Turfs</button>
+        </form>
+
+        <!-- Connected to existing AI Search handler (ai.js) -->
+        <form id="aiSearchForm" class="ai-quick-bar">
+          <span style="color:var(--neon);font-size:1rem">✨</span>
+          <input type="text" id="aiSearchInput" class="ai-quick-input"
+            placeholder='Or ask Turf AI: "Football turf in Andheri tomorrow at 7 PM under ₹1500"'>
+          <button type="submit" class="ai-quick-btn">AI Search</button>
+        </form>
       </div>
     </div>
   </section>
 
-  <!-- Features Section -->
-  <section class="page-wrapper">
-    <div class="container">
-      <div class="page-header text-center">
-        <h2>Why Choose TurfBook?</h2>
-        <p>Simple, fast, and reliable turf booking experience</p>
-      </div>
-      <div class="grid grid-3">
-        <div class="card">
-          <div class="card-body text-center">
-            <div style="font-size:3rem;margin-bottom:1rem">🏟️</div>
-            <h3 class="card-title">Premium Turfs</h3>
-            <p class="card-text">Access a wide range of well-maintained sports turfs with top-quality facilities.</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body text-center">
-            <div style="font-size:3rem;margin-bottom:1rem">📅</div>
-            <h3 class="card-title">Easy Booking</h3>
-            <p class="card-text">Select your preferred date and time slot. Book in seconds with instant confirmation.</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body text-center">
-            <div style="font-size:3rem;margin-bottom:1rem">✅</div>
-            <h3 class="card-title">Secure & Reliable</h3>
-            <p class="card-text">No double bookings. Every slot is verified and your reservation is guaranteed.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Turfs -->
-  <section class="page-wrapper" style="background:white;padding:3rem 0">
-    <div class="container">
-      <div class="page-header flex-between">
+  <!-- Featured / Recommended Turfs Section -->
+  <section class="home-section" id="featured-turfs">
+    <div class="home-container">
+      <div class="section-header">
         <div>
-          <h2>Featured Turfs</h2>
-          <p>Popular turfs available for booking</p>
+          <span class="section-tag">Top Arenas</span>
+          <h2 class="section-title">Featured Turfs</h2>
+          <p class="section-desc">Top sports arenas rated by players and ready for instant slot booking.</p>
         </div>
-        <a href="/turfs.html" class="btn btn-outline">View All</a>
+        <a href="/turfs.html" class="neon-btn neon-btn-login">View All Turfs →</a>
       </div>
-      <div id="featuredTurfs" class="grid grid-3">
-        <div class="loading-inline"><div class="spinner-sm"></div> Loading turfs...</div>
+
+      <div id="homeTurfsGrid" class="home-turfs-grid">
+        <div style="grid-column:1/-1;text-align:center;color:var(--text-muted-light);padding:2.5rem 0">
+          Loading available turfs...
+        </div>
       </div>
     </div>
   </section>
 
-  <footer class="footer">
-    <p>&copy; 2026 TurfBook. All rights reserved. | Book smarter, play harder.</p>
+  <!-- About Section -->
+  <section class="home-section" id="about">
+    <div class="home-container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Why Turfly</span>
+          <h2 class="section-title">Built for Serious Players</h2>
+          <p class="section-desc">Fast discovery, transparent pricing, and real-time slot management.</p>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-glass">
+          <div class="feature-icon">⚡</div>
+          <h3>Real-Time Availability</h3>
+          <p>Check open hourly slots live and reserve consecutive hours without double-booking.</p>
+        </div>
+        <div class="feature-glass">
+          <div class="feature-icon">🏟️</div>
+          <h3>Verified Grounds</h3>
+          <p>Browse quality football, cricket, and multi-sport arenas with clear hourly pricing.</p>
+        </div>
+        <div class="feature-glass">
+          <div class="feature-icon">🔐</div>
+          <h3>Instant Management</h3>
+          <p>Track booking approvals, view your history, and cancel slots directly from your account.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contact Section -->
+  <footer class="home-footer" id="contact">
+    <div class="home-container">
+      <div class="footer-inner">
+        <div>
+          <a href="/home" class="home-brand" style="margin-bottom:0.6rem">
+            <span class="home-brand-icon">⚽</span>
+            <span>Turf<span class="accent">ly</span></span>
+          </a>
+          <p style="color:var(--text-muted-light);font-size:0.92rem;max-width:340px;margin:0.5rem 0 0">
+            Premium turf booking platform designed for seamless discovery and instant reservations.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="/home">Home</a>
+          <a href="/turfs.html">Explore Turfs</a>
+          <a href="/my-bookings.html">My Bookings</a>
+          <a href="/login.html">Login</a>
+          <a href="/register.html">Sign Up</a>
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        &copy; 2026 Turfly Tech. All rights reserved.
+      </div>
+    </div>
   </footer>
 
-  <!-- Loading & Toast -->
-  <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+  </div>
   <div class="toast-container" id="toastContainer"></div>
 
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/ai.js"></script>
   <script>
-    // Load featured turfs on homepage
     document.addEventListener('DOMContentLoaded', async () => {
       Auth.updateNavbar();
 
-      try {
-        const res = await API.get('/turfs');
-        const turfs = res.data.turfs.slice(0, 3);
-        const container = document.getElementById('featuredTurfs');
+      // Update circular avatar with logged-in user's initial
+      const avatarEl = document.getElementById('navUserAvatar');
+      if (avatarEl && Auth.isLoggedIn()) {
+        const user = Auth.getUser();
+        const initial = (user && user.name ? user.name.trim()[0] : 'U').toUpperCase();
+        avatarEl.textContent = initial;
+        avatarEl.href = '/account.html';
+        avatarEl.title = user && user.name ? `${user.name} (Account)` : 'Account';
+      }
 
-        if (turfs.length === 0) {
-          container.innerHTML = '<div class="empty-state"><div class="icon">🏟️</div><p>No turfs available yet. Check back soon!</p></div>';
+      // Navbar scroll state
+      const navbar = document.getElementById('homeNavbar');
+      const heroBg = document.getElementById('heroBg');
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        navbar.classList.toggle('scrolled', y > 30);
+        // Subtle parallax on existing football ground image
+        if (heroBg && y < window.innerHeight * 1.2) {
+          heroBg.style.transform = `scale(1.06) translate3d(0, ${y * 0.14}px, 0)`;
+        }
+      }, { passive: true });
+
+      // Mobile menu toggle
+      const menuToggle = document.getElementById('menuToggle');
+      if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+          navbar.classList.toggle('menu-open');
+        });
+      }
+
+      // Smooth render helper using existing turf API response
+      let allTurfs = [];
+      const container = document.getElementById('homeTurfsGrid');
+
+      function renderTurfs(turfs) {
+        if (!turfs || turfs.length === 0) {
+          container.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted-light);padding:2.5rem 0">No matching turfs found. Try clearing your filters.</div>';
           return;
         }
 
-        container.innerHTML = turfs.map(turf => `
-          <div class="card">
-            <div class="card-img"><img
-    src="${turf.images && turf.images.length ? turf.images[0] : 'https://via.placeholder.com/400x250?text=No+Image'}"
-    alt="${turf.name}"
-    class="turf-image">
-    </div>
-            <div class="card-body">
-              <h3 class="card-title">${turf.name}</h3>
-              <p class="card-text">📍 ${turf.location}</p>
-              <p class="card-text">${turf.description.substring(0, 80)}...</p>
-              <div class="card-price">₹${turf.pricePerHour}/hr</div>
+        container.innerHTML = turfs.map((turf, idx) => `
+          <article class="turf-glass-card">
+            <div class="turf-card-media">
+              <span class="turf-card-badge">✨ ${idx === 0 ? 'Featured' : idx === 1 ? 'Popular' : 'Top Pick'}</span>
+              <img src="${turf.images && turf.images.length ? turf.images[0] : '/images/login-banner.jpg'}" alt="${turf.name}">
             </div>
-            <div class="card-footer">
-              <a href="/turf-details.html?id=${turf._id}" class="btn btn-primary btn-sm">View Details</a>
+            <div class="turf-card-content">
+              <div class="turf-card-top">
+                <h3 class="turf-card-name">${turf.name}</h3>
+                <span class="turf-card-rating">★ 4.9</span>
+              </div>
+              <p class="turf-card-loc">📍 ${turf.location}</p>
+              <div class="turf-card-bottom">
+                <div class="turf-price">₹${turf.pricePerHour}<span>/hr</span></div>
+                <a href="/turf-details.html?id=${turf._id}" class="neon-btn neon-btn-cta" style="padding:0.48rem 1.1rem;font-size:0.84rem">Book Now</a>
+              </div>
             </div>
-          </div>
+          </article>
         `).join('');
-      } catch (err) {
-        document.getElementById('featuredTurfs').innerHTML =
-          '<div class="alert alert-error">Failed to load turfs. Please try again.</div>';
       }
+
+      // Load turfs from existing backend endpoint
+      try {
+        const res = await API.get('/turfs');
+        allTurfs = res.data.turfs || [];
+        renderTurfs(allTurfs);
+      } catch (err) {
+        container.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#fca5a5;padding:2rem 0">Unable to load turfs right now. Please make sure the server and database are running.</div>';
+      }
+
+      // Connect floating hero search panel to real filtering
+      document.getElementById('heroSearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const loc = document.getElementById('filterLocation').value.trim().toLowerCase();
+        const sport = document.getElementById('filterSport').value.trim().toLowerCase();
+
+        let filtered = allTurfs;
+        if (loc) {
+          filtered = filtered.filter(t => (t.location || '').toLowerCase().includes(loc));
+        }
+        if (sport) {
+          filtered = filtered.filter(t =>
+            (t.sport || '').toLowerCase().includes(sport) ||
+            (t.sports && t.sports.some(s => s.toLowerCase().includes(sport))) ||
+            (t.description || '').toLowerCase().includes(sport) ||
+            (t.name || '').toLowerCase().includes(sport)
+          );
+        }
+
+        renderTurfs(filtered);
+        document.getElementById('featured-turfs').scrollIntoView({ behavior: 'smooth' });
+      });
     });
   </script>
 </body>
+
 </html>

@@ -14,6 +14,7 @@ const {
   getAllBookings,
   updateBookingStatus,
   getDashboardStats,
+  getAllUsersAdmin,
   seedAdmin,
 } = require('../controllers/adminController');
 const { validateTurf, validateSlot } = require('../middleware/validation');
@@ -35,6 +36,9 @@ router.delete('/api/admin/slots/:id', protect, adminOnly, deleteSlot);
 // Booking management
 router.get('/api/admin/bookings', protect, adminOnly, getAllBookings);
 router.put('/api/admin/bookings/:id/status', protect, adminOnly, updateBookingStatus);
+
+// User management
+router.get('/api/admin/users', protect, adminOnly, getAllUsersAdmin);
 
 // Dashboard
 router.get('/api/admin/dashboard', protect, adminOnly, getDashboardStats);

@@ -3,170 +3,385 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard — TurfBook</title>
+  <title>Admin Portal — Turfly Management Pro</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="container">
-      <a href="/" class="navbar-brand"><span class="brand-icon">⚽</span> TurfBook Admin</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-      <ul class="navbar-nav" id="navbarNav">
-        <li><a href="/admin-dashboard.html" class="nav-link active">Dashboard</a></li>
-        <li id="navLogout"><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
-      </ul>
+<body style="background:#F8FAFC">
+  <!-- Top Admin Navbar (Matches Images 1 & 3) -->
+  <nav class="navbar" style="background:white;border-bottom:1px solid var(--border)">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;width:100%">
+      <div style="display:flex;align-items:center;gap:1.5rem">
+        <a href="/admin-dashboard.html" class="navbar-brand" style="color:var(--primary-dark)">
+          <span class="brand-logo-icon">⚽</span> <strong>Turfly</strong> <span style="font-size:0.75rem;font-weight:600;color:var(--text-muted);margin-left:4px">Management Pro</span>
+        </a>
+        <div style="position:relative;width:320px">
+          <input type="text" class="form-control" placeholder="🔍 Search turfs, bookings, users..." style="border-radius:20px;padding:0.4rem 1rem 0.4rem 2.2rem;font-size:0.85rem;background:#F1F5F9">
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:1.25rem">
+        <span style="font-size:1.1rem;cursor:pointer" title="Notifications">🔔</span>
+        <span style="font-size:1.1rem;cursor:pointer" title="Support">❓</span>
+        <button class="btn btn-primary btn-sm" id="topNewBookingBtn" style="border-radius:20px;font-size:0.8rem;font-weight:700">+ New Booking</button>
+        <div style="display:flex;align-items:center;gap:0.5rem;cursor:pointer" id="adminUserSnippet">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" style="width:36px;height:36px;border-radius:50%;object-fit:cover">
+        </div>
+      </div>
     </div>
   </nav>
 
   <div class="admin-layout">
-    <!-- Sidebar -->
-    <aside class="admin-sidebar">
-      <nav>
-        <a href="#" class="nav-link active" data-tab="dashboard">📊 Dashboard</a>
-        <a href="#" class="nav-link" data-tab="turfs">🏟️ Manage Turfs</a>
-        <a href="#" class="nav-link" data-tab="slots">📅 Manage Slots</a>
-        <a href="#" class="nav-link" data-tab="bookings">📋 All Bookings</a>
-      </nav>
+    <!-- Admin Sidebar (Matches Image 1) -->
+    <aside class="admin-sidebar" style="background:white;border-right:1px solid var(--border);padding:1.5rem 0;display:flex;flex-direction:column;justify-space-between">
+      <div>
+        <div style="padding:0 1.25rem 1.25rem;border-bottom:1px solid var(--border);margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem">
+          <div style="width:32px;height:32px;background:#046A38;color:white;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900">⚽</div>
+          <div>
+            <div style="font-weight:800;color:var(--primary-dark);font-size:0.95rem">Turfly</div>
+            <div style="font-size:0.7rem;color:var(--text-muted)">Management Pro</div>
+          </div>
+        </div>
+
+        <nav>
+          <a href="#" class="nav-link active" data-tab="dashboard">📊 Dashboard</a>
+          <a href="#" class="nav-link" data-tab="bookings">📋 Bookings</a>
+          <a href="#" class="nav-link" data-tab="turfs">🏟️ Turfs</a>
+          <a href="#" class="nav-link" data-tab="users">👥 Users</a>
+          <a href="#" class="nav-link" data-tab="payments">💳 Payments</a>
+          <a href="#" class="nav-link" data-tab="analytics">✨ AI Insights</a>
+          <a href="#" class="nav-link" data-tab="settings">⚙️ Settings</a>
+        </nav>
+
+        <div style="padding:1rem 1.25rem">
+          <button class="btn btn-primary w-full" style="border-radius:10px;font-size:0.85rem;font-weight:700">+ Quick Action</button>
+        </div>
+      </div>
+
+      <div style="padding:1rem 1.25rem;border-top:1px solid var(--border)">
+        <a href="#" class="nav-link" style="padding:0.4rem 0;font-size:0.85rem;color:var(--text-muted)">❓ Support</a>
+        <a href="#" class="nav-link" id="logoutBtn" style="padding:0.4rem 0;font-size:0.85rem;color:#EF4444">🚪 Logout</a>
+        <div style="display:flex;align-items:center;gap:0.6rem;margin-top:1rem">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" style="width:32px;height:32px;border-radius:50%;object-fit:cover">
+          <div style="font-size:0.75rem">
+            <strong style="display:block;color:var(--text)">Alex Carter</strong>
+            <span class="text-muted">Administrator</span>
+          </div>
+        </div>
+      </div>
     </aside>
 
-    <!-- Main Content -->
-    <main class="admin-content">
-      <!-- Dashboard Tab -->
+    <!-- Main Admin Body -->
+    <main class="admin-content" style="padding:2rem">
+
+      <!-- 1. Dashboard Tab (Matches Image 1) -->
       <div id="tab-dashboard" class="tab-content active">
-        <div class="page-header">
-          <h1>Dashboard</h1>
-          <p>Overview of your turf booking system</p>
+        <div class="page-header mb-3">
+          <h1 style="font-weight:800;font-size:1.8rem">Good evening, Admin 👋</h1>
+          <p class="text-muted">Here's what's happening across your turf network today.</p>
         </div>
-        <div class="stats-grid" id="statsGrid">
-          <div class="loading-inline"><div class="spinner-sm"></div></div>
-        </div>
-      </div>
 
-      <!-- Turfs Tab -->
-      <div id="tab-turfs" class="tab-content">
-        <div class="page-header flex-between">
-          <div>
-            <h1>Manage Turfs</h1>
-            <p>Add, edit, or remove turfs</p>
+        <!-- Top 4 Metrics -->
+        <div class="stats-grid grid-4 mb-4" id="statsGrid" style="display:grid;grid-template-columns:repeat(4, 1fr);gap:1.25rem">
+          <div class="loading-inline"><div class="spinner-sm"></div> Loading stats...</div>
+        </div>
+
+        <!-- Automatic Booking Approval Engine Section (Matches Image 1) -->
+        <div class="card mb-4" style="padding:1.5rem;border-radius:16px;background:white">
+          <div class="flex-between mb-3">
+            <div>
+              <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:0.25rem;display:flex;align-items:center;gap:0.5rem">
+                🤖 Automatic Booking Approval Engine
+              </h3>
+              <p class="text-muted" style="font-size:0.85rem;margin:0">AI-driven frictionless scheduling and verification.</p>
+            </div>
+            <span class="badge badge-approved" style="padding:0.4rem 1rem;border-radius:20px;font-size:0.8rem">● Automation Active</span>
           </div>
-          <button class="btn btn-primary" id="addTurfBtn">+ Add Turf</button>
-        </div>
-        <div id="adminTurfsList">
-          <div class="loading-inline"><div class="spinner-sm"></div></div>
-        </div>
-      </div>
 
-      <!-- Slots Tab -->
-      <div id="tab-slots" class="tab-content">
-        <div class="page-header flex-between">
-          <div>
-            <h1>Manage Slots</h1>
-            <p>Create available time slots for turfs</p>
+          <div style="display:grid;grid-template-columns:300px 1fr;gap:2rem">
+            <!-- Sub-metrics & Verification Pipeline -->
+            <div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem" class="mb-3">
+                <div style="background:#ECFDF5;padding:0.85rem;border-radius:10px">
+                  <span style="font-size:0.75rem;color:#046A38;display:block">Auto Approved Today</span>
+                  <strong style="font-size:1.5rem;color:#046A38" id="subAutoApproved">142</strong>
+                </div>
+                <div style="background:#FFFBEB;padding:0.85rem;border-radius:10px">
+                  <span style="font-size:0.75rem;color:#D97706;display:block">Pending Validation</span>
+                  <strong style="font-size:1.5rem;color:#D97706" id="subPending">18</strong>
+                </div>
+                <div style="background:#F1F5F9;padding:0.85rem;border-radius:10px">
+                  <span style="font-size:0.75rem;color:var(--text-muted);display:block">Manual Review</span>
+                  <strong style="font-size:1.5rem;color:var(--text)" id="subManual">3</strong>
+                </div>
+                <div style="background:#FEF2F2;padding:0.85rem;border-radius:10px">
+                  <span style="font-size:0.75rem;color:#DC2626;display:block">Rejected</span>
+                  <strong style="font-size:1.5rem;color:#DC2626" id="subRejected">7</strong>
+                </div>
+              </div>
+
+              <!-- Pipeline Checklist -->
+              <div style="background:#F8FAFC;padding:1rem;border-radius:12px">
+                <div style="font-weight:700;font-size:0.85rem;margin-bottom:0.75rem;color:var(--text)">Verification Pipeline</div>
+                <div class="pipeline-step"><div class="pipeline-step-check">✓</div> Payment Verified</div>
+                <div class="pipeline-step"><div class="pipeline-step-check">✓</div> Slot Available</div>
+                <div class="pipeline-step"><div class="pipeline-step-check">✓</div> No Conflict</div>
+                <div class="pipeline-step"><div class="pipeline-step-check">✓</div> Valid User History</div>
+                <button class="btn btn-primary w-full mt-2" style="background:#046A38;border:none;font-weight:700;font-size:0.85rem">Automatically Approved</button>
+              </div>
+            </div>
+
+            <!-- Live Engine Table -->
+            <div>
+              <div class="table-wrapper">
+                <table class="table" style="font-size:0.85rem">
+                  <thead>
+                    <tr><th>Booking ID</th><th>User / Turf</th><th>Schedule</th><th>Status</th></tr>
+                  </thead>
+                  <tbody id="autoEngineTableBody">
+                    <tr><td><strong>#BK-9021</strong></td><td>Rahul S.<br><small class="text-muted">Arena Alpha</small></td><td>Today, 18:00 - 19:30</td><td><span class="badge badge-approved">Auto Approved</span></td></tr>
+                    <tr><td><strong>#BK-9022</strong></td><td>Priya M.<br><small class="text-muted">Turf Beta</small></td><td>Today, 20:00 - 21:00</td><td><span class="badge badge-pending">Pending</span></td></tr>
+                    <tr><td><strong>#BK-9023</strong></td><td>Vikram K.<br><small class="text-muted">Arena Alpha</small></td><td>Tomorrow, 07:00 - 09:00</td><td><span class="badge badge-cancelled">Rejected</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="text-right mt-2">
+                <a href="#" onclick="document.querySelector('[data-tab=\'bookings\']').click()" style="font-size:0.85rem;font-weight:700;color:var(--primary)">View all automation logs ➔</a>
+              </div>
+            </div>
           </div>
-          <button class="btn btn-primary" id="addSlotBtn">+ Add Slot</button>
         </div>
-        <div id="adminSlotsList">
-          <div class="loading-inline"><div class="spinner-sm"></div></div>
+
+        <!-- Revenue Overview & Performance (Matches Image 1) -->
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem" class="mb-4">
+          <div class="card" style="padding:1.5rem;border-radius:16px;background:white">
+            <div class="flex-between mb-3">
+              <h3 style="font-size:1.1rem;font-weight:700">Revenue Overview</h3>
+              <div class="time-filter-pills">
+                <button class="time-filter-pill active">7 Days</button>
+                <button class="time-filter-pill">30 Days</button>
+                <button class="time-filter-pill">3 Months</button>
+                <button class="time-filter-pill">1 Year</button>
+              </div>
+            </div>
+            <!-- Curve Representation -->
+            <div style="height:140px;background:linear-gradient(180deg, rgba(4,106,56,0.1) 0%, rgba(255,255,255,0) 100%);border-bottom:2px solid var(--primary);border-radius:12px;position:relative">
+              <div style="position:absolute;bottom:10px;left:20px;font-weight:700;color:var(--primary)">₹86,450 Total Revenue</div>
+            </div>
+          </div>
+
+          <!-- System Activity Stream -->
+          <div class="card" style="padding:1.5rem;border-radius:16px;background:white">
+            <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem">System Activity</h3>
+            <div style="font-size:0.85rem" class="flex-column gap-2">
+              <div style="display:flex;gap:0.75rem;align-items:flex-start">
+                <span style="background:#ECFDF5;color:#046A38;padding:0.25rem;border-radius:50%">🤖</span>
+                <div>
+                  <strong>Auto-approved Booking #9021</strong><br>
+                  <span class="text-muted" style="font-size:0.75rem">Arena Alpha • Just now</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:0.75rem;align-items:flex-start">
+                <span style="background:#EFF6FF;color:#3B82F6;padding:0.25rem;border-radius:50%">💳</span>
+                <div>
+                  <strong>Payment verified ₹2,500</strong><br>
+                  <span class="text-muted" style="font-size:0.75rem">User: Rahul S. • 5m ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Bookings Tab -->
+      <!-- 2. Bookings Tab + Side Drawer (Matches Image 2) -->
       <div id="tab-bookings" class="tab-content">
-        <div class="page-header">
-          <h1>All Bookings</h1>
-          <p>Review and manage user bookings</p>
+        <div class="page-header mb-3">
+          <h1 style="font-weight:800">Booking Management</h1>
+          <p class="text-muted">Overview and management of all facility reservations.</p>
         </div>
+
+        <!-- Top 4 Summary Stat Cards (Matches Image 2) -->
+        <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:1.25rem" class="mb-4">
+          <div class="card" style="padding:1.25rem;border-radius:14px;background:white">
+            <span class="text-muted" style="font-size:0.75rem;font-weight:700">TOTAL BOOKINGS</span>
+            <h2 style="font-size:1.75rem;font-weight:800;margin-top:0.25rem" id="bStatTotal">1,248</h2>
+          </div>
+          <div class="card" style="padding:1.25rem;border-radius:14px;background:white">
+            <span class="text-muted" style="font-size:0.75rem;font-weight:700">PENDING</span>
+            <h2 style="font-size:1.75rem;font-weight:800;color:#D97706;margin-top:0.25rem" id="bStatPending">42</h2>
+          </div>
+          <div class="card" style="padding:1.25rem;border-radius:14px;background:white">
+            <span class="text-muted" style="font-size:0.75rem;font-weight:700">APPROVED</span>
+            <h2 style="font-size:1.75rem;font-weight:800;color:#10B981;margin-top:0.25rem" id="bStatApproved">1,180</h2>
+          </div>
+          <div class="card" style="padding:1.25rem;border-radius:14px;background:white">
+            <span class="text-muted" style="font-size:0.75rem;font-weight:700">REJECTED</span>
+            <h2 style="font-size:1.75rem;font-weight:800;color:#EF4444;margin-top:0.25rem" id="bStatRejected">26</h2>
+          </div>
+        </div>
+
+        <!-- Filters Row (Matches Image 2) -->
+        <div class="flex gap-2 mb-3 flex-wrap">
+          <span class="pref-pill active">Date: Today ✕</span>
+          <span class="pref-pill">Turf ˅</span>
+          <span class="pref-pill">Sport ˅</span>
+          <span class="pref-pill">Payment Status ˅</span>
+        </div>
+
         <div id="adminBookingsList">
-          <div class="loading-inline"><div class="spinner-sm"></div></div>
+          <div class="loading-inline"><div class="spinner-sm"></div> Loading bookings...</div>
         </div>
       </div>
+
+      <!-- 3. Turfs & Pricing Tab (Matches Image 3) -->
+      <div id="tab-turfs" class="tab-content">
+        <div class="page-header flex-between mb-3">
+          <div>
+            <h1 style="font-weight:800">Turf Management</h1>
+            <p class="text-muted">Manage turfs, facilities, availability and pricing.</p>
+          </div>
+          <button class="btn btn-primary" id="addTurfBtn" style="border-radius:10px;font-weight:700">+ Add New Turf</button>
+        </div>
+
+        <!-- AI Pricing Recommendation Callout (Matches Image 3) -->
+        <div class="ai-summary-banner mb-4" style="background:#ECFDF5;border:1px solid #A7F3D0">
+          <div class="ai-summary-icon" style="background:#046A38">✨</div>
+          <div style="flex:1">
+            <h4 style="font-size:1rem;font-weight:700;color:#046A38;margin-bottom:0.25rem">✨ AI Pricing Recommendation</h4>
+            <p style="font-size:0.9rem;color:#024723;margin:0">
+              Weekend evening demand is <strong>28% higher</strong> than weekdays. Consider increasing premium slots by 10–15% to optimize revenue.
+            </p>
+          </div>
+          <div class="flex gap-2" style="align-items:center">
+            <button class="btn btn-ghost btn-sm" onclick="Toast.show('Dismissed', 'info')">Dismiss</button>
+            <button class="btn btn-primary btn-sm" style="background:#046A38;border:none;font-weight:700" onclick="Toast.show('Applied 15% weekend surge pricing!', 'success')">Apply Recommendation</button>
+          </div>
+        </div>
+
+        <div id="adminTurfsList" class="mb-4">
+          <div class="loading-inline"><div class="spinner-sm"></div> Loading turfs...</div>
+        </div>
+
+        <!-- Availability & Dynamic Pricing Split Grid (Matches Image 3) -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+          <div class="card" style="padding:1.5rem;border-radius:16px;background:white">
+            <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem">Availability Management</h3>
+            <div class="flex gap-1 mb-3">
+              <span class="pref-pill">Mon 12</span>
+              <span class="pref-pill active">Tue 13</span>
+              <span class="pref-pill">Wed 14</span>
+              <span class="pref-pill">Thu 15</span>
+              <span class="pref-pill">Fri 16</span>
+            </div>
+            <div class="flex-column gap-2" style="font-size:0.85rem">
+              <div style="background:#F8FAFC;padding:0.75rem 1rem;border-radius:10px;display:flex;justify-content:space-between">
+                <span>5:00 PM</span><span style="color:#10B981;font-weight:700">● Available</span>
+              </div>
+              <div style="background:#F8FAFC;padding:0.75rem 1rem;border-radius:10px;display:flex;justify-content:space-between">
+                <span>6:00 PM</span><span style="color:#10B981;font-weight:700">● Available</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:1.5rem;border-radius:16px;background:white">
+            <div class="flex-between mb-3">
+              <h3 style="font-size:1.1rem;font-weight:700">Dynamic Pricing</h3>
+              <span class="badge badge-approved" style="font-size:0.75rem">AI Enabled</span>
+            </div>
+            <table class="table" style="font-size:0.85rem">
+              <thead><tr><th>Time</th><th>Demand</th><th>Current</th><th>AI Suggested</th></tr></thead>
+              <tbody>
+                <tr><td>5:00 PM</td><td><span class="demand-badge low">Low</span></td><td>₹700</td><td><strong style="color:#0284C7">₹650 ↓</strong></td></tr>
+                <tr><td>6:00 PM</td><td><span class="demand-badge medium">Medium</span></td><td>₹700</td><td><strong>₹700 —</strong></td></tr>
+                <tr><td>7:00 PM</td><td><span class="demand-badge high">High</span></td><td>₹700</td><td><strong style="color:#EA580C">₹800 ↑</strong></td></tr>
+                <tr><td>8:00 PM</td><td><span class="demand-badge peak">Peak</span></td><td>₹700</td><td><strong style="color:#DC2626">₹950 ↑</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Users Tab -->
+      <div id="tab-users" class="tab-content">
+        <div class="page-header mb-3">
+          <h1 style="font-weight:800">Users Directory</h1>
+          <p class="text-muted">Registered players, total spend history, and account activity.</p>
+        </div>
+        <div id="adminUsersList">
+          <div class="loading-inline"><div class="spinner-sm"></div> Loading users...</div>
+        </div>
+      </div>
+
+      <!-- 5. AI Insights Tab -->
+      <div id="tab-analytics" class="tab-content">
+        <div class="page-header flex-between mb-3">
+          <div>
+            <h1 style="font-weight:800;display:flex;align-items:center;gap:0.5rem">
+              <span style="color:#10B981">✨</span> AI Insights & Analytics
+            </h1>
+            <p class="text-muted">Turn your turf data into actionable decisions.</p>
+          </div>
+        </div>
+        <div id="adminAnalyticsContent">
+          <div class="loading-inline"><div class="spinner-sm"></div> Analyzing business insights...</div>
+        </div>
+      </div>
+
     </main>
+  </div>
+
+  <!-- Admin Booking Details Side Drawer (Matches Image 2) -->
+  <div class="drawer-overlay" id="bookingDrawerOverlay">
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <h3 style="font-size:1.2rem;font-weight:800;margin:0">Booking Details</h3>
+        <button type="button" class="modal-close" onclick="AdminPage.closeDrawer()">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawerBody">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="drawer-footer">
+        <button class="btn btn-ghost w-full" style="border:1px solid var(--border);border-radius:10px">Modify</button>
+        <button class="btn btn-danger w-full" id="drawerCancelBtn" style="border-radius:10px;background:#FEE2E2;color:#DC2626;border:none">Cancel Booking</button>
+      </div>
+    </div>
   </div>
 
   <!-- Turf Modal -->
   <div class="modal-overlay" id="turfModal">
-    <div class="modal">
+    <div class="modal" style="border-radius:16px">
       <div class="modal-header">
-        <h3 id="turfModalTitle">Add Turf</h3>
+        <h3 id="turfModalTitle" style="font-weight:700">Add Turf</h3>
         <button class="modal-close" data-close="turfModal">&times;</button>
       </div>
       <div class="modal-body">
         <form id="turfForm">
           <input type="hidden" id="turfId">
-          <div class="form-group">
-            <label class="form-label" for="turfName">Turf Name</label>
-            <input type="text" id="turfName" class="form-control" required>
+          <div class="form-group mb-2">
+            <label class="form-label" style="font-weight:600">Turf Name</label>
+            <input type="text" id="turfName" class="form-control" placeholder="Victory Sports Arena" required>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="turfLocation">Location</label>
-            <input type="text" id="turfLocation" class="form-control" required>
+          <div class="form-group mb-2">
+            <label class="form-label" style="font-weight:600">Location</label>
+            <input type="text" id="turfLocation" class="form-control" placeholder="Andheri West, Mumbai" required>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="turfDescription">Description</label>
-            <textarea id="turfDescription" class="form-control" required></textarea>
+          <div class="form-group mb-2">
+            <label class="form-label" style="font-weight:600">Description</label>
+            <textarea id="turfDescription" class="form-control" placeholder="FIFA-grade turf turfing with LED floodlights..." required></textarea>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="turfPrice">Price per Hour (₹)</label>
-            <input type="number" id="turfPrice" class="form-control" min="0" required>
+          <div class="form-group mb-2">
+            <label class="form-label" style="font-weight:600">Price per Hour (₹)</label>
+            <input type="number" id="turfPrice" class="form-control" min="0" placeholder="1200" required>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="turfImages">Image URLs (comma separated)</label>
+          <div class="form-group mb-2">
+            <label class="form-label" style="font-weight:600">Image URLs (comma separated)</label>
             <input type="text" id="turfImages" class="form-control" placeholder="https://...">
           </div>
         </form>
       </div>
       <div class="modal-footer">
         <button class="btn btn-ghost" data-close="turfModal">Cancel</button>
-        <button class="btn btn-primary" id="saveTurfBtn">Save Turf</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Slot Modal -->
-  <div class="modal-overlay" id="slotModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>Add Time Slot</h3>
-        <button class="modal-close" data-close="slotModal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <form id="slotForm">
-          <div class="form-group">
-            <label class="form-label" for="slotTurfId">Select Turf</label>
-            <select id="slotTurfId" class="form-control" required></select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="slotDate">Date</label>
-            <input type="date" id="slotDate" class="form-control" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="slotStartTime">Start Time</label>
-            <input type="time" id="slotStartTime" class="form-control" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="slotEndTime">End Time</label>
-            <input type="time" id="slotEndTime" class="form-control" required>
-          </div>
-        </form>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-ghost" data-close="slotModal">Cancel</button>
-        <button class="btn btn-primary" id="saveSlotBtn">Create Slot</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Booking Action Modal -->
-  <div class="modal-overlay" id="bookingActionModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="bookingActionTitle">Booking Action</h3>
-        <button class="modal-close" data-close="bookingActionModal">&times;</button>
-      </div>
-      <div class="modal-body" id="bookingActionBody"></div>
-      <div class="modal-footer">
-        <button class="btn btn-ghost" data-close="bookingActionModal">Cancel</button>
-        <button class="btn btn-primary" id="bookingActionConfirm">Confirm</button>
+        <button class="btn btn-primary" id="saveTurfBtn" style="border-radius:8px">Save Turf</button>
       </div>
     </div>
   </div>
@@ -177,5 +392,22 @@
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const path = window.location.pathname;
+      const queryTab = new URLSearchParams(window.location.search).get('tab');
+      let targetTab = queryTab || 'dashboard';
+
+      if (!queryTab) {
+        if (path.includes('bookings')) targetTab = 'bookings';
+        else if (path.includes('users')) targetTab = 'users';
+        else if (path.includes('turfs')) targetTab = 'turfs';
+        else if (path.includes('analytics')) targetTab = 'analytics';
+      }
+
+      const tabLink = document.querySelector(`.admin-sidebar .nav-link[data-tab="${targetTab}"]`);
+      if (tabLink) tabLink.click();
+    });
+  </script>
 </body>
 </html>

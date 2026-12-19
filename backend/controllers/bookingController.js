@@ -61,7 +61,7 @@ const createBooking = async (req, res) => {
   session.startTransaction();
 
   try {
-    const { slotId, hours = 1, notes } = req.body;
+    const { slotId, hours = 1, notes, paymentMethod = 'Card', paymentStatus = 'paid', players = 10 } = req.body;
     const userId = req.user._id;
 
     if (!isValidObjectId(slotId)) {
@@ -77,7 +77,7 @@ const createBooking = async (req, res) => {
 
     if (startSlot.isBooked) {
       await session.abortTransaction();
-      return sendError(res, 409, 'This start time is already booked');
+      return sendError(res, 409, 'Sorry, this slot was just booked by another user.');
     }
 
     const existingBooking = await Booking.findOne({
@@ -87,7 +87,7 @@ const createBooking = async (req, res) => {
 
     if (existingBooking) {
       await session.abortTransaction();
-      return sendError(res, 409, 'Booking conflict: slot already has an active booking');
+      return sendError(res, 409, 'Sorry, this slot was just booked by another user.');
     }
 
     const turf = await Turf.findById(startSlot.turfId).session(session);
@@ -110,8 +110,15 @@ const createBooking = async (req, res) => {
       return sendError(res, 400, err.message);
     }
 
-    const totalPrice = turf.pricePerHour * hours;
+    const basePrice = turf.pricePerHour * hours;
+    const platformFee = 30;
+    const taxAmount = Math.round(basePrice * 0.18);
+    const totalPrice = basePrice + platformFee + taxAmount;
     const slotIds = slotsToBook.map((s) => s._id);
+
+    // Automatic approval decision logic
+    const isApproved = paymentStatus === 'paid';
+    const finalStatus = isApproved ? 'approved' : 'pending';
 
     for (const slot of slotsToBook) {
       slot.isBooked = true;
@@ -127,8 +134,14 @@ const createBooking = async (req, res) => {
           slotIds,
           hours,
           totalPrice,
+          platformFee,
+          taxAmount,
+          players: players || 10,
+          paymentMethod,
+          paymentStatus,
           notes: notes || '',
-          bookingStatus: 'pending',
+          bookingStatus: finalStatus,
+          isAutoApproved: isApproved,
         },
       ],
       { session }
@@ -137,19 +150,50 @@ const createBooking = async (req, res) => {
     await session.commitTransaction();
 
     const populated = await Booking.findById(booking._id)
-      .populate('turfId', 'name location pricePerHour')
+      .populate('turfId', 'name location pricePerHour images')
       .populate('slotId', 'date startTime endTime');
 
-    sendSuccess(res, 201, 'Booking created successfully', { booking: populated });
+    sendSuccess(res, 201, 'Booking processed successfully', { booking: populated });
   } catch (error) {
     await session.abortTransaction();
 
     if (error.code === 11000) {
-      return sendError(res, 409, 'Booking conflict: slot already booked');
+      return sendError(res, 409, 'Sorry, this slot was just booked by another user.');
     }
     sendError(res, 500, error.message);
   } finally {
     session.endSession();
+  }
+};
+
+/**
+ * GET /api/bookings/:id
+ * Get single booking detail by ID.
+ */
+const getBookingById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return sendError(res, 400, 'Invalid booking ID');
+    }
+
+    const booking = await Booking.findById(id)
+      .populate('turfId', 'name location pricePerHour images description')
+      .populate('slotId', 'date startTime endTime')
+      .populate('userId', 'name email phone');
+
+    if (!booking) {
+      return sendError(res, 404, 'Booking not found');
+    }
+
+    // Auth check: user can view their own booking or admin can view any
+    if (booking.userId._id.toString() !== req.user._id.toString() && req.user.role !== 'admin') {
+      return sendError(res, 403, 'Access denied');
+    }
+
+    sendSuccess(res, 200, 'Booking details retrieved', { booking });
+  } catch (error) {
+    sendError(res, 500, error.message);
   }
 };
 
@@ -224,4 +268,4 @@ const cancelBooking = async (req, res) => {
   }
 };
 
-module.exports = { createBooking, getMyBookings, cancelBooking };
+module.exports = { createBooking, getMyBookings, getBookingById, cancelBooking };

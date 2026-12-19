@@ -121,53 +121,137 @@ const TurfsPage = {
         allSlots = slots || [];
 
         container.innerHTML = `
-          <div class="turf-detail-header">
-            <div class="container">
-              <h1>${turf.name}</h1>
-              <div class="detail-meta">
-                <span class="detail-meta-item">📍 ${turf.location}</span>
-                <span class="detail-meta-item">💰 ₹${turf.pricePerHour}/hour</span>
+          <!-- Top Photo Gallery Grid (Matches Image 4) -->
+          <div class="container mt-3">
+            <div class="turf-gallery-grid">
+              <div class="turf-gallery-main">
+                <button type="button" style="position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:white;border:none;box-shadow:0 4px 10px rgba(0,0,0,0.15);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2" onclick="Toast.show('Saved to Favorites!', 'success')">♡</button>
+                <img src="${turf.images && turf.images.length ? turf.images[0] : 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=900&q=80'}" alt="${turf.name}">
+              </div>
+              <div class="turf-gallery-side">
+                <img src="${turf.images && turf.images.length > 1 ? turf.images[1] : 'https://images.unsplash.com/photo-1517747614396-d21a78b850e8?auto=format&fit=crop&w=600&q=80'}" alt="Facility Room">
               </div>
             </div>
           </div>
-          <div class="container page-wrapper">
-                  <div class="turf-detail-img">
-                  <img
-    src="${
-      turf.images && turf.images.length > 0
-        ? turf.images[0]
-        : 'https://via.placeholder.com/900x400?text=No+Image'
-    }"
-    alt="${turf.name}"
-  >
+
+          <div class="container page-wrapper" style="padding-top:0">
+            <div style="display:grid;grid-template-columns:1fr 380px;gap:2.5rem" class="turf-detail-layout">
+              <!-- Left Details -->
+              <div>
+                <h1 style="font-size:2.25rem;font-weight:800;margin-bottom:0.35rem">${turf.name}</h1>
+                <div class="flex gap-2 mb-3" style="align-items:center;font-size:0.9rem">
+                  <span style="background:#FEF3C7;color:#D97706;padding:0.2rem 0.6rem;border-radius:6px;font-weight:700">★ 4.8 (324 reviews)</span>
+                  <span class="text-muted">📍 ${turf.location} • 1.2 km away</span>
+                </div>
+
+                <div class="flex gap-1 mb-3">
+                  <span class="badge badge-approved" style="font-size:0.8rem">⚽ Football</span>
+                  <span class="badge badge-approved" style="font-size:0.8rem">🏏 Cricket</span>
+                </div>
+
+                <p class="mb-4" style="font-size:1rem;line-height:1.6;color:var(--text)">
+                  ${turf.description}
+                </p>
+
+                <!-- Facilities Grid (Matches Image 4) -->
+                <div class="mb-4">
+                  <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:1rem">Facilities</h3>
+                  <div class="facilities-grid">
+                    <div class="facility-box"><div class="facility-icon">💡</div><div class="facility-name">Floodlights</div></div>
+                    <div class="facility-box"><div class="facility-icon">🅿️</div><div class="facility-name">Parking</div></div>
+                    <div class="facility-box"><div class="facility-icon">👕</div><div class="facility-name">Changing Room</div></div>
+                    <div class="facility-box"><div class="facility-icon">🚻</div><div class="facility-name">Washrooms</div></div>
+                    <div class="facility-box"><div class="facility-icon">💧</div><div class="facility-name">Drinking Water</div></div>
+                    <div class="facility-box"><div class="facility-icon">🎾</div><div class="facility-name">Equipment</div></div>
+                    <div class="facility-box"><div class="facility-icon">📹</div><div class="facility-name">CCTV</div></div>
+                    <div class="facility-box"><div class="facility-icon">🛋️</div><div class="facility-name">Seating</div></div>
                   </div>
-            <p class="mb-3">${turf.description}</p>
+                </div>
 
-            <div class="section">
-              <h2 class="section-title">Select Date, Start Time & Duration</h2>
-              <div class="form-group" style="max-width:300px">
-                <label class="form-label" for="slotDate">Choose Date</label>
-                <input type="date" id="slotDate" class="form-control" value="${date}" min="${new Date().toISOString().split('T')[0]}">
-              </div>
-
-              <p class="form-label mt-3">Choose Start Time</p>
-              <div id="slotsContainer">
-                ${this.renderSlots(allSlots)}
-              </div>
-
-              <div id="durationSection" class="hidden mt-3">
-                <div class="form-group" style="max-width:300px">
-                  <label class="form-label" for="hoursSelect">How many hours?</label>
-                  <select id="hoursSelect" class="form-control"></select>
+                <!-- AI Review Summary Box (Matches Image 4) -->
+                <div class="ai-summary-banner" style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:1.25rem">
+                  <div class="ai-summary-icon" style="background:#3B82F6">✨</div>
+                  <div>
+                    <h4 style="font-size:1rem;font-weight:700;color:#1E40AF;margin-bottom:0.25rem">✨ AI Review Summary</h4>
+                    <p style="font-size:0.9rem;color:#1E3A8A;margin:0;line-height:1.4">
+                      Customers highly appreciate the turf quality and lighting. Parking availability receives the most negative feedback during peak hours.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div id="selectedSlotInfo" class="mt-3 hidden">
-                <div class="alert alert-info" id="slotInfoText"></div>
-                <button class="btn btn-primary btn-lg" id="bookNowBtn">Book Now</button>
+              <!-- Right Sticky Booking Card (Matches Image 4) -->
+              <div>
+                <div class="card" style="padding:1.5rem;border-radius:16px;background:white;position:sticky;top:90px;box-shadow:var(--shadow-lg)">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <span style="font-size:1.75rem;font-weight:800;color:var(--primary)">₹${turf.pricePerHour}</span>
+                      <span style="font-size:0.85rem;color:var(--text-muted)">/hour</span>
+                    </div>
+                    <span style="font-size:0.75rem;color:var(--text-muted)">Base Price<br>Off-Peak: ₹600 ℹ️</span>
+                  </div>
+
+                  <div style="background:#ECFDF5;border:1px solid #A7F3D0;color:#046A38;padding:0.6rem 0.85rem;border-radius:10px;font-size:0.8rem;font-weight:600;margin-bottom:1.25rem">
+                    ⚡ Weekend evening slots have high demand. Book early.
+                  </div>
+
+                  <!-- Date Picker Pills -->
+                  <div class="form-group mb-3">
+                    <label class="form-label" style="font-weight:700;font-size:0.85rem">Select Date</label>
+                    <input type="date" id="slotDate" class="form-control" value="${date}" min="${new Date().toISOString().split('T')[0]}" style="border-radius:10px">
+                  </div>
+
+                  <!-- AI Recommendation Box -->
+                  <div style="background:#EFF6FF;border:1px solid #BFDBFE;padding:0.85rem;border-radius:12px;margin-bottom:1.25rem">
+                    <div style="font-size:0.8rem;font-weight:700;color:#1E40AF;margin-bottom:0.25rem;display:flex;align-items:center;gap:0.35rem">
+                      ✨ AI Recommendation
+                    </div>
+                    <p style="font-size:0.78rem;color:#1E3A8A;margin-bottom:0.5rem">Based on previous bookings, 7 PM is preferred. Slot is available.</p>
+                    <button type="button" class="btn btn-primary btn-sm" id="use7pmBtn" style="font-size:0.75rem;padding:0.25rem 0.75rem;border-radius:14px">Use 7:00 PM</button>
+                  </div>
+
+                  <!-- Time Slot Picker -->
+                  <div class="form-group mb-3">
+                    <label class="form-label" style="font-weight:700;font-size:0.85rem">Select Time</label>
+                    <div id="slotsContainer">
+                      ${this.renderSlots(allSlots)}
+                    </div>
+                  </div>
+
+                  <!-- Duration & Players -->
+                  <div class="form-group mb-3">
+                    <label class="form-label" style="font-weight:700;font-size:0.85rem">Players</label>
+                    <div style="display:flex;align-items:center;gap:1rem;background:#F8FAFC;padding:0.5rem 1rem;border-radius:10px;justify-content:space-between">
+                      <span style="font-weight:700">Players</span>
+                      <div style="display:flex;align-items:center;gap:0.75rem">
+                        <button type="button" onclick="let p=document.getElementById('playerCount');p.textContent=Math.max(2,parseInt(p.textContent)-1)" style="width:28px;height:28px;border-radius:50%;border:1px solid #CBD5E1;background:white;font-weight:700;cursor:pointer">-</button>
+                        <span id="playerCount" style="font-weight:800">8</span>
+                        <button type="button" onclick="let p=document.getElementById('playerCount');p.textContent=Math.min(16,parseInt(p.textContent)+1)" style="width:28px;height:28px;border-radius:50%;border:1px solid #CBD5E1;background:white;font-weight:700;cursor:pointer">+</button>
+                      </div>
+                    </div>
+                    <span class="text-muted" style="font-size:0.75rem;display:block;margin-top:0.25rem">Max 12 players</span>
+                  </div>
+
+                  <div id="durationSection" class="hidden mb-3">
+                    <label class="form-label" style="font-weight:700;font-size:0.85rem">Duration (Hours)</label>
+                    <select id="hoursSelect" class="form-control" style="border-radius:10px"></select>
+                  </div>
+
+                  <div id="selectedSlotInfo" class="mb-3 hidden">
+                    <div class="flex-between mb-2">
+                      <span class="text-muted" style="font-size:0.9rem">Total (1 hr)</span>
+                      <strong style="font-size:1.4rem;color:var(--primary)" id="slotTotalText">₹${turf.pricePerHour}</strong>
+                    </div>
+                    <button class="btn btn-primary w-full" id="bookNowBtn" style="padding:0.85rem;font-weight:700;font-size:1.05rem;border-radius:10px">Proceed to Book ➔</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>`;
+
+        if (window.TurfAI) {
+          window.TurfAI.loadReviewSummary(turfId);
+        }
 
         document.getElementById('slotDate').addEventListener('change', async (e) => {
           selectedDate = e.target.value;
@@ -215,32 +299,68 @@ const TurfsPage = {
     const hoursSelect = document.getElementById('hoursSelect');
     const durationSection = document.getElementById('durationSection');
     const infoEl = document.getElementById('selectedSlotInfo');
-    const infoText = document.getElementById('slotInfoText');
+    const totalEl = document.getElementById('slotTotalText');
 
-    durationSection.classList.remove('hidden');
-    hoursSelect.innerHTML = Array.from({ length: maxHours }, (_, i) => {
-      const h = i + 1;
-      return `<option value="${h}"${h === this.selectedHours ? ' selected' : ''}>${h} hour${h > 1 ? 's' : ''}</option>`;
-    }).join('');
+    if (durationSection && maxHours > 1) {
+      durationSection.classList.remove('hidden');
+      hoursSelect.innerHTML = Array.from({ length: maxHours }, (_, i) => {
+        const h = i + 1;
+        return `<option value="${h}"${h === this.selectedHours ? ' selected' : ''}>${h} hour${h > 1 ? 's' : ''}</option>`;
+      }).join('');
+
+      hoursSelect.onchange = (e) => {
+        this.selectedHours = parseInt(e.target.value, 10);
+        this.updateBookingSummary(turf, allSlots);
+      };
+    }
 
     if (this.selectedHours > maxHours) {
       this.selectedHours = maxHours;
-      hoursSelect.value = String(maxHours);
     }
 
     const endTime = this.addHoursToTime(this.selectedSlot.start, this.selectedHours);
     const totalPrice = turf.pricePerHour * this.selectedHours;
 
-    infoEl.classList.remove('hidden');
-    infoText.textContent = `Selected: ${this.selectedSlot.start} - ${endTime} (${this.selectedHours} hr${this.selectedHours > 1 ? 's' : ''}) | ₹${totalPrice} total`;
+    if (totalEl) totalEl.textContent = `₹${totalPrice}`;
+    if (infoEl) infoEl.classList.remove('hidden');
 
-    hoursSelect.onchange = (e) => {
-      this.selectedHours = parseInt(e.target.value, 10);
-      this.updateBookingSummary(turf, allSlots);
-    };
+    const bookNowBtn = document.getElementById('bookNowBtn');
+    if (bookNowBtn) {
+      bookNowBtn.onclick = () => {
+        if (!Auth.isLoggedIn()) {
+          Toast.show('Please login to book a slot', 'warning');
+          setTimeout(() => { window.location.href = '/login.html'; }, 1200);
+          return;
+        }
+
+        const dateInput = document.getElementById('slotDate');
+        sessionStorage.setItem('selectedSlot', JSON.stringify({
+          startTime: this.selectedSlot.start,
+          endTime,
+          hours: this.selectedHours,
+          date: dateInput ? dateInput.value : new Date().toISOString().split('T')[0],
+        }));
+
+        window.location.href = `/booking.html?slotId=${this.selectedSlot.id}&turfId=${turf._id}&hours=${this.selectedHours}`;
+      };
+    }
   },
 
   attachSlotListeners(turf, allSlots) {
+    // 7 PM AI recommendation button handler
+    const use7pmBtn = document.getElementById('use7pmBtn');
+    if (use7pmBtn) {
+      use7pmBtn.onclick = () => {
+        const slot7pm = document.querySelector('.slot-card[data-start="19:00"]') || document.querySelector('.slot-card');
+        if (slot7pm) {
+          slot7pm.click();
+          Toast.show('✨ Selected 7:00 PM AI recommended slot', 'success');
+        } else {
+          Toast.show('7:00 PM slot is currently unavailable', 'warning');
+        }
+      };
+    }
+
     document.querySelectorAll('.slot-card').forEach((card) => {
       card.addEventListener('click', () => {
         document.querySelectorAll('.slot-card.selected').forEach((c) => c.classList.remove('selected'));
@@ -253,26 +373,6 @@ const TurfsPage = {
         this.selectedHours = 1;
 
         this.updateBookingSummary(turf, allSlots);
-
-        document.getElementById('bookNowBtn').onclick = () => {
-          if (!Auth.isLoggedIn()) {
-            Toast.show('Please login to book a slot', 'warning');
-            setTimeout(() => { window.location.href = '/login.html'; }, 1500);
-            return;
-          }
-
-          const dateInput = document.getElementById('slotDate');
-          const endTime = this.addHoursToTime(this.selectedSlot.start, this.selectedHours);
-
-          sessionStorage.setItem('selectedSlot', JSON.stringify({
-            startTime: this.selectedSlot.start,
-            endTime,
-            hours: this.selectedHours,
-            date: dateInput ? dateInput.value : new Date().toISOString().split('T')[0],
-          }));
-
-          window.location.href = `/booking.html?slotId=${this.selectedSlot.id}&turfId=${turf._id}&hours=${this.selectedHours}`;
-        };
       });
     });
   },

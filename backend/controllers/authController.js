@@ -120,12 +120,19 @@ const adminLogin = async (req, res) => {
  */
 const getMe = async (req, res) => {
   try {
+    const user = await User.findById(req.user._id).populate('favorites');
     sendSuccess(res, 200, 'Profile retrieved', {
       user: {
-        _id: req.user._id,
-        name: req.user.name,
-        email: req.user.email,
-        role: req.user.role,
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        phone: user.phone || '',
+        preferredSport: user.preferredSport || 'Football',
+        preferredTime: user.preferredTime || 'Evening (6 PM - 10 PM)',
+        preferredBudget: user.preferredBudget || 1200,
+        preferredLocation: user.preferredLocation || 'Mumbai',
+        favorites: user.favorites || [],
       },
     });
   } catch (error) {
@@ -133,4 +140,61 @@ const getMe = async (req, res) => {
   }
 };
 
-module.exports = { register, login, adminLogin, getMe };
+/**
+ * PUT /api/me
+ * Update authenticated user profile settings.
+ */
+const updateProfile = async (req, res) => {
+  try {
+    const { name, phone, preferredSport, preferredTime, preferredBudget, preferredLocation } = req.body;
+    const user = await User.findById(req.user._id);
+
+    if (!user) return sendError(res, 404, 'User not found');
+
+    if (name) user.name = name;
+    if (phone !== undefined) user.phone = phone;
+    if (preferredSport) user.preferredSport = preferredSport;
+    if (preferredTime) user.preferredTime = preferredTime;
+    if (preferredBudget !== undefined) user.preferredBudget = Number(preferredBudget);
+    if (preferredLocation) user.preferredLocation = preferredLocation;
+
+    await user.save();
+
+    sendSuccess(res, 200, 'Profile updated successfully', { user });
+  } catch (error) {
+    sendError(res, 500, error.message);
+  }
+};
+
+/**
+ * POST /api/me/favorites/:turfId
+ * Toggle turf in user's favorites list.
+ */
+const toggleFavorite = async (req, res) => {
+  try {
+    const { turfId } = req.params;
+    const user = await User.findById(req.user._id);
+
+    if (!user) return sendError(res, 404, 'User not found');
+
+    const index = user.favorites.indexOf(turfId);
+    let isFavorite = false;
+
+    if (index > -1) {
+      user.favorites.splice(index, 1);
+    } else {
+      user.favorites.push(turfId);
+      isFavorite = true;
+    }
+
+    await user.save();
+    sendSuccess(res, 200, isFavorite ? 'Added to favorites' : 'Removed from favorites', {
+      isFavorite,
+      favorites: user.favorites,
+    });
+  } catch (error) {
+    sendError(res, 500, error.message);
+  }
+};
+
+module.exports = { register, login, adminLogin, getMe, updateProfile, toggleFavorite };

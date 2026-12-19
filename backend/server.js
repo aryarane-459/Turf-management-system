@@ -21,6 +21,7 @@ const authRoutes = require('./routes/authRoutes');
 const turfRoutes = require('./routes/turfRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const aiRoutes = require('./routes/aiRoutes');
 
 // Merge all route routers into one master router
 const masterRouter = new Router();
@@ -37,11 +38,26 @@ mergeRoutes(authRoutes);
 mergeRoutes(turfRoutes);
 mergeRoutes(bookingRoutes);
 mergeRoutes(adminRoutes);
+mergeRoutes(aiRoutes);
 
 // Frontend directory path
 const FRONTEND_DIR = path.join(__dirname, '..', 'frontend');
 
-// MIME types handled by serveStatic in helpers.js
+// Clean route URL mapping table
+const ROUTE_MAP = {
+  '/': 'login.html',
+  '/home': 'index.html',
+  '/login': 'login.html',
+  '/signup': 'login.html',
+  '/turfs': 'turfs.html',
+  '/my-bookings': 'my-bookings.html',
+  '/account': 'account.html',
+  '/admin': 'admin-dashboard.html',
+  '/admin/bookings': 'admin-bookings.html',
+  '/admin/users': 'admin-users.html',
+  '/admin/turfs': 'admin-turfs.html',
+  '/admin/analytics': 'admin-analytics.html',
+};
 
 /**
  * Serve a static file from the frontend directory.
@@ -122,10 +138,16 @@ const requestHandler = async (req, res) => {
     return;
   }
 
-  // ─── Static File Serving ──────────────────────────────────────────
+  // ─── Static & Clean SPA Route Serving ──────────────────────────────
   let filePath;
 
-  if (pathname === '/' || pathname === '') {
+  if (ROUTE_MAP[pathname]) {
+    filePath = path.join(FRONTEND_DIR, ROUTE_MAP[pathname]);
+  } else if (pathname.startsWith('/turf/')) {
+    filePath = path.join(FRONTEND_DIR, 'turf-details.html');
+  } else if (pathname.startsWith('/booking/') && pathname !== '/booking.html') {
+    filePath = path.join(FRONTEND_DIR, 'booking-confirmation.html');
+  } else if (pathname === '/' || pathname === '') {
     filePath = path.join(FRONTEND_DIR, 'index.html');
   } else {
     filePath = path.join(FRONTEND_DIR, pathname);

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed — Turfly</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;width:100%">
+      <a href="/" class="navbar-brand"><span class="brand-logo-icon">⚽</span> Turfly</a>
+      <ul class="navbar-nav" id="navbarNav">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/turfs.html" class="nav-link">Find Turf</a></li>
+        <li><a href="/my-bookings.html" class="nav-link active">My Bookings</a></li>
+        <li><a href="/account.html" class="nav-link">Account</a></li>
+        <li id="navLogout"><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-wrapper" style="background:#F8FAFC;padding:3rem 0">
+    <div class="container" style="max-width:850px" id="confirmationContainer">
+      <div class="loading-inline" style="min-height:400px"><div class="spinner-sm"></div> Loading confirmation pass...</div>
+    </div>
+  </div>
+
+  <footer class="footer" style="background:#024723;color:white;padding:2rem 0;margin-top:3rem">
+    <div class="container text-center" style="font-size:0.85rem;opacity:0.8">
+      &copy; 2026 Turfly Tech. All rights reserved.
+    </div>
+  </footer>
+
+  <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      Auth.updateNavbar();
+
+      const pathParts = window.location.pathname.split('/');
+      let bookingId = pathParts[pathParts.length - 1];
+      if (bookingId === 'booking-confirmation.html' || bookingId === '') {
+        bookingId = new URLSearchParams(window.location.search).get('id');
+      }
+
+      const container = document.getElementById('confirmationContainer');
+
+      if (!bookingId) {
+        container.innerHTML = '<div class="alert alert-error">Booking ID not found. <a href="/my-bookings.html">View My Bookings</a></div>';
+        return;
+      }
+
+      try {
+        const res = await API.get(`/bookings/${bookingId}`);
+        const booking = res.data.booking;
+        const turf = booking.turfId || { name: 'Arena Sports Turf', location: 'Andheri West' };
+        const slot = booking.slotId || { date: new Date(), startTime: '19:00', endTime: '20:00' };
+
+        const displayId = `TUR-${booking._id.substring(booking._id.length - 5).toUpperCase()}`;
+
+        container.innerHTML = `
+          <!-- Header (Matches Mockup Image 2) -->
+          <div class="text-center mb-3">
+            <div style="width:64px;height:64px;background:#D1FAE5;color:#10B981;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;margin-bottom:1rem">
+              ✓
+            </div>
+            <h1 style="font-size:2.5rem;font-weight:800;margin-bottom:0.35rem">Booking Confirmed! 🎉</h1>
+            <p class="text-muted" style="font-size:1.05rem">Your turf has been booked and automatically approved.</p>
+            <div style="margin-top:1rem;display:flex;align-items:center;justify-content:center;gap:0.75rem">
+              <span class="badge badge-approved" style="padding:0.4rem 1rem;border-radius:20px;font-size:0.9rem;font-weight:700">● APPROVED</span>
+              <span style="font-weight:600;color:var(--text-muted);font-size:0.95rem">Booking ID: <strong>${displayId}</strong></span>
+            </div>
+          </div>
+
+          <!-- Pass Container -->
+          <div class="booking-pass-card mb-3">
+            <div style="display:grid;grid-template-columns:1fr 300px;gap:0">
+              <!-- Left Turf Summary -->
+              <div style="padding:1.5rem">
+                <div style="border-radius:12px;overflow:hidden;height:160px;margin-bottom:1rem">
+                  <img src="${turf.images && turf.images.length ? turf.images[0] : 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=600&q=80'}" alt="${turf.name}" style="width:100%;height:100%;object-fit:cover">
+                </div>
+                <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:0.25rem">${turf.name}</h3>
+                <p class="text-muted mb-3" style="font-size:0.9rem">📍 ${turf.location}</p>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:0.85rem;background:#F8FAFC;padding:1rem;border-radius:12px" class="mb-3">
+                  <div>
+                    <span class="text-muted" style="display:block">DATE</span>
+                    <strong>📅 ${new Date(slot.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
+                  </div>
+                  <div>
+                    <span class="text-muted" style="display:block">TIME</span>
+                    <strong>🕒 ${slot.startTime} – ${slot.endTime}</strong>
+                  </div>
+                  <div>
+                    <span class="text-muted" style="display:block">FORMAT</span>
+                    <strong>⚽ ${booking.players || 8} Players</strong>
+                  </div>
+                  <div>
+                    <span class="text-muted" style="display:block">TOTAL PAID</span>
+                    <strong style="color:var(--primary)">₹${booking.totalPrice} ✓ Paid</strong>
+                  </div>
+                </div>
+
+                <div style="background:#ECFDF5;color:#046A38;padding:0.6rem 1rem;border-radius:8px;font-size:0.85rem;font-weight:600;display:flex;align-items:center;gap:0.5rem">
+                  <span>✓</span> Automatically Approved
+                </div>
+              </div>
+
+              <!-- Right QR Pass Box -->
+              <div style="background:#F8FAFC;border-left:1px solid var(--border);padding:2rem 1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+                <div class="qr-container-box mb-2" style="width:100%;padding:1.25rem">
+                  <div class="qr-code-img">
+                    📱
+                  </div>
+                  <p class="text-muted" style="font-size:0.75rem;margin:0">Show this QR code at the turf.</p>
+                </div>
+
+                <button class="btn btn-primary w-full mb-2" onclick="Toast.show('Booking pass downloaded to device!', 'success')" style="font-weight:600;border-radius:8px;font-size:0.85rem">
+                  📥 Download Booking Pass
+                </button>
+                <button class="btn btn-ghost w-full" onclick="window.open('https://maps.google.com/?q=' + encodeURIComponent('${turf.name} ${turf.location}'), '_blank')" style="border:1px solid var(--border);font-weight:600;border-radius:8px;font-size:0.85rem">
+                  🧭 Get Directions
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Game Tip Box -->
+          <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:1.25rem;margin-bottom:2rem;display:flex;gap:1rem;align-items:flex-start">
+            <div style="width:36px;height:36px;background:#3B82F6;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem">
+              💡
+            </div>
+            <div>
+              <h4 style="font-size:0.95rem;font-weight:700;color:#1E40AF;margin-bottom:0.25rem">✨ AI Game Tip</h4>
+              <p style="font-size:0.88rem;color:#1E3A8A;margin:0;line-height:1.4">
+                You're playing during a high-demand evening slot. We recommend arriving 10 minutes early to ensure ample warm-up time before your session begins.
+              </p>
+            </div>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="flex-between">
+            <a href="/" class="btn btn-ghost">← Back to Home</a>
+            <a href="/my-bookings.html" class="btn btn-primary" style="border-radius:10px;padding:0.75rem 1.75rem;font-weight:700">View My Bookings ➔</a>
+          </div>
+        `;
+      } catch (err) {
+        container.innerHTML = `<div class="alert alert-error">${err.message}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

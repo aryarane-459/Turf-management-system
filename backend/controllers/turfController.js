@@ -21,6 +21,31 @@ const getAllTurfs = async (req, res) => {
 };
 
 /**
+ * Automatically ensure default hourly time slots (06:00 - 23:00) exist
+ * for a given turf and date. Safe & idempotent thanks to the unique index.
+ */
+const ensureSlotsForDate = async (turfId, date) => {
+  const existingCount = await Slot.countDocuments({ turfId, date });
+  if (existingCount > 0) return;
+
+  const docs = [];
+  for (let hour = 6; hour < 23; hour++) {
+    const startTime = `${String(hour).padStart(2, '0')}:00`;
+    const endTime = `${String(hour + 1).padStart(2, '0')}:00`;
+    docs.push({ turfId, date, startTime, endTime, isBooked: false });
+  }
+
+  try {
+    await Slot.insertMany(docs, { ordered: false });
+  } catch (err) {
+    // Ignore duplicate key errors (code 11000) from concurrent requests
+    if (err.code !== 11000 && !(err.writeErrors && err.writeErrors.every((e) => e.code === 11000))) {
+      throw err;
+    }
+  }
+};
+
+/**
  * GET /api/turfs/:id
  * Get single turf with optional available slots for a date.
  */
@@ -37,11 +62,12 @@ const getTurfById = async (req, res) => {
       return sendError(res, 404, 'Turf not found');
     }
 
-    // Fetch slots if date query param provided
+    // Auto-create default slots if missing, then fetch available ones
     let slots = [];
     if (req.query.date) {
       try {
         const date = normalizeDate(req.query.date);
+        await ensureSlotsForDate(id, date);
         slots = await Slot.find({
           turfId: id,
           date,

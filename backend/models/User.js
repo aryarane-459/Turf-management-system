@@ -34,6 +34,32 @@ const userSchema = new mongoose.Schema(
       enum: ['admin', 'user'],
       default: 'user',
     },
+    phone: {
+      type: String,
+      default: '',
+    },
+    preferredSport: {
+      type: String,
+      default: 'Football',
+    },
+    preferredTime: {
+      type: String,
+      default: 'Evening (6 PM - 10 PM)',
+    },
+    preferredBudget: {
+      type: Number,
+      default: 1200,
+    },
+    preferredLocation: {
+      type: String,
+      default: 'Mumbai',
+    },
+    favorites: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Turf',
+      },
+    ],
   },
   {
     timestamps: true,

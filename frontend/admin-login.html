@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Login — TurfBook</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
   <nav class="navbar">
     <div class="container">
@@ -51,7 +53,9 @@
     </div>
   </div>
 
-  <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+  </div>
   <div class="toast-container" id="toastContainer"></div>
 
   <script src="/js/api.js"></script>
@@ -88,7 +92,7 @@
 
         const btn = document.getElementById('adminLoginBtn');
         btn.disabled = true;
-        btn.textContent = 'Signing in...';
+        btn.textContent = 'Sign in';
         API.showLoading();
 
         try {
@@ -121,4 +125,5 @@
     });
   </script>
 </body>
+
 </html>

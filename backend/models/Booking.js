@@ -56,6 +56,32 @@ const bookingSchema = new mongoose.Schema(
       maxlength: [500, 'Notes cannot exceed 500 characters'],
       default: '',
     },
+    paymentMethod: {
+      type: String,
+      enum: ['Card', 'UPI', 'Net Banking', 'Wallet', 'Cash'],
+      default: 'Card',
+    },
+    paymentStatus: {
+      type: String,
+      enum: ['paid', 'pending', 'failed', 'refunded'],
+      default: 'paid',
+    },
+    players: {
+      type: Number,
+      default: 10,
+    },
+    platformFee: {
+      type: Number,
+      default: 30,
+    },
+    taxAmount: {
+      type: Number,
+      default: 0,
+    },
+    isAutoApproved: {
+      type: Boolean,
+      default: true,
+    },
   },
   {
     timestamps: true,

@@ -1,61 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Bookings — TurfBook</title>
+  <title>My Bookings — Turfly</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
+  <!-- Navigation -->
   <nav class="navbar">
-    <div class="container">
-      <a href="/" class="navbar-brand"><span class="brand-icon">⚽</span> TurfBook</a>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;width:100%">
+      <a href="/" class="navbar-brand"><span class="brand-logo-icon">⚽</span> Turfly</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
       <ul class="navbar-nav" id="navbarNav">
         <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="/turfs.html" class="nav-link">Browse Turfs</a></li>
-        <li id="navBookings"><a href="/my-bookings.html" class="nav-link active">My Bookings</a></li>
+        <li><a href="/turfs.html" class="nav-link">Find Turf</a></li>
+        <li><a href="/my-bookings.html" class="nav-link active">My Bookings</a></li>
+        <li><a href="/account.html" class="nav-link">Account</a></li>
         <li id="navAdmin" class="hidden"><a href="/admin-dashboard.html" class="nav-link">Admin</a></li>
         <li id="navLogout"><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
       </ul>
     </div>
   </nav>
 
-  <div class="page-wrapper">
+  <div class="page-wrapper" style="background:#F8FAFC">
     <div class="container">
-      <div class="page-header">
-        <h1>My Bookings</h1>
-        <p>View and manage your turf bookings</p>
+      <div class="page-header flex-between mb-3">
+        <div>
+          <h1 style="font-weight:800">My Bookings</h1>
+          <p class="text-muted">Manage your upcoming games and past reservations</p>
+        </div>
+
+        <!-- Filter Tabs (Matches Mockup Image 2) -->
+        <div class="auth-toggle-pills" style="margin:0;width:320px">
+          <button class="auth-toggle-btn active" id="tabUpcoming"
+            onclick="BookingsPage.filterTab('upcoming')">Upcoming</button>
+          <button class="auth-toggle-btn" id="tabCompleted"
+            onclick="BookingsPage.filterTab('completed')">Completed</button>
+          <button class="auth-toggle-btn" id="tabCancelled"
+            onclick="BookingsPage.filterTab('cancelled')">Cancelled</button>
+        </div>
       </div>
 
-      <div id="bookingsList">
-        <div class="loading-inline"><div class="spinner-sm"></div> Loading bookings...</div>
+      <!-- Bookings List Area -->
+      <div id="bookingsList" class="mb-4">
+        <div class="loading-inline">
+          <div class="spinner-sm"></div> Loading your bookings...
+        </div>
       </div>
+
+      <!-- Book Your Next Game Section (Matches Mockup Image 2) -->
+      <section style="margin-top:3.5rem;border-top:1px solid var(--border);padding-top:2.5rem">
+        <div class="mb-3">
+          <h2 style="font-size:1.5rem;font-weight:800;display:flex;align-items:center;gap:0.5rem">
+            <span style="color:#10B981">✨</span> Book Your Next Game
+          </h2>
+          <p class="text-muted" style="font-size:0.9rem">Based on your history, weekend evening football is your most
+            common booking. Here are top picks for this weekend.</p>
+        </div>
+
+        <div id="recsGrid" class="grid grid-3">
+          <div class="loading-inline">
+            <div class="spinner-sm"></div> Loading top picks...
+          </div>
+        </div>
+      </section>
+
     </div>
   </div>
 
   <!-- Cancel Confirmation Modal -->
   <div class="modal-overlay" id="cancelModal">
-    <div class="modal">
+    <div class="modal" style="border-radius:16px;max-width:420px">
       <div class="modal-header">
-        <h3>Cancel Booking</h3>
+        <h3 style="font-size:1.2rem;font-weight:700">Cancel Booking</h3>
         <button class="modal-close" id="cancelModalClose">&times;</button>
       </div>
       <div class="modal-body">
-        <p>Are you sure you want to cancel this booking? This action cannot be undone.</p>
+        <p style="font-size:0.95rem">Are you sure you want to cancel this booking? This action cannot be undone and your
+          slot will be released.</p>
       </div>
       <div class="modal-footer">
         <button class="btn btn-ghost" id="cancelModalNo">Keep Booking</button>
-        <button class="btn btn-danger" id="cancelModalYes">Yes, Cancel</button>
+        <button class="btn btn-danger" id="cancelModalYes" style="border-radius:8px">Yes, Cancel</button>
       </div>
     </div>
   </div>
 
-  <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
+  <footer class="footer" style="background:#024723;color:white;padding:2rem 0;margin-top:3rem">
+    <div class="container text-center" style="font-size:0.85rem;opacity:0.8">
+      &copy; 2026 Turfly Tech. All rights reserved.
+    </div>
+  </footer>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+  </div>
   <div class="toast-container" id="toastContainer"></div>
 
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/bookings.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Load next game picks
+      try {
+        const res = await API.get('/turfs');
+        const turfs = res.data.turfs.slice(0, 3);
+        const container = document.getElementById('recsGrid');
+
+        container.innerHTML = turfs.map((turf, idx) => `
+          <div class="card" style="border-radius:14px;overflow:hidden;background:white">
+            <div class="card-img" style="position:relative">
+              <span style="position:absolute;top:10px;left:10px;background:${idx === 0 ? '#10B981' : '#3B82F6'};color:white;padding:0.2rem 0.6rem;border-radius:12px;font-size:0.7rem;font-weight:700">
+                ${idx === 0 ? 'Highly Rated' : 'Available Sat 7PM'}
+              </span>
+              <img src="${turf.images && turf.images.length ? turf.images[0] : 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=400&q=80'}" style="height:150px;object-fit:cover;width:100%">
+            </div>
+            <div style="padding:1rem">
+              <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:0.25rem">${turf.name}</h4>
+              <p class="text-muted" style="font-size:0.8rem;margin-bottom:0.75rem">📍 ${turf.location}</p>
+              <div class="flex-between" style="align-items:center">
+                <span style="font-weight:800;color:var(--primary);font-size:1.1rem">₹${turf.pricePerHour}<span style="font-size:0.75rem;font-weight:400;color:var(--text-muted)">/hr</span></span>
+                <a href="/turf-details.html?id=${turf._id}" class="btn btn-primary btn-sm" style="border-radius:16px;font-size:0.8rem">Book Now</a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) { }
+    });
+  </script>
 </body>
+
 </html>

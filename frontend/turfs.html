@@ -1,57 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Browse Turfs — TurfBook</title>
+  <title>Search Turfs — TurfBooking</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="container">
-      <a href="/" class="navbar-brand"><span class="brand-icon">⚽</span> TurfBook</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-      <ul class="navbar-nav" id="navbarNav">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="/turfs.html" class="nav-link active">Browse Turfs</a></li>
-        <li id="navBookings" class="hidden"><a href="/my-bookings.html" class="nav-link">My Bookings</a></li>
-        <li id="navAdmin" class="hidden"><a href="/admin-dashboard.html" class="nav-link">Admin</a></li>
-        <li id="navLogin"><a href="/login.html" class="nav-link btn-nav">Login</a></li>
-        <li id="navRegister"><a href="/register.html" class="nav-link">Register</a></li>
-        <li id="navLogout" class="hidden"><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
+
+<body class="home-page">
+  <!-- Ambient Floating Green Lighting -->
+  <div class="ambient-orb ambient-orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb-2" aria-hidden="true"></div>
+
+  <!-- Consistent Green-Themed Transparent Header -->
+  <header class="home-navbar" id="homeNavbar">
+    <div class="home-container home-nav-inner">
+      <a href="/home" class="home-brand">
+        <span class="home-brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </span>
+        <span class="brand-text">TurfBooking</span>
+      </a>
+
+      <button class="home-menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">☰</button>
+
+      <!-- Center: Dark Charcoal Rounded Pill Navigation -->
+      <ul class="home-nav-links" id="navbarNav">
+        <li>
+          <a href="/home" class="home-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+            </svg>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="/turfs.html" class="home-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <span>Search</span>
+          </a>
+        </li>
+        <li><a href="/home#about" class="home-nav-link"><span>About</span></a></li>
+        <li><a href="/home#contact" class="home-nav-link"><span>Contact</span></a></li>
       </ul>
-    </div>
-  </nav>
 
-  <div class="page-wrapper">
-    <div class="container">
-      <div class="page-header">
-        <h1>Browse Turfs</h1>
-        <p>Find the perfect turf for your next game</p>
+      <!-- Right: Circular Green Avatar -->
+      <div class="home-nav-actions">
+        <a href="/account.html" class="nav-avatar-btn" id="navUserAvatar" title="Profile" aria-label="Profile">U</a>
       </div>
+    </div>
+  </header>
 
-      <!-- Search / Filter -->
-      <div class="card mb-3" style="padding:1.25rem">
-        <div class="flex gap-2" style="flex-wrap:wrap">
-          <input type="text" id="searchInput" class="form-control" placeholder="Search by name or location..." style="flex:1;min-width:200px">
+  <main class="home-section" style="padding-top:7.5rem;min-height:82vh;border-top:none">
+    <div class="home-container">
+      <div class="section-header" style="margin-bottom:2rem">
+        <div>
+          <span class="section-tag">Explore Arenas</span>
+          <h1 class="section-title">Find Your Turf</h1>
+          <p class="section-desc">Explore active sports grounds, check live availability and book instantly.</p>
         </div>
       </div>
 
+      <!-- Consistent Glass Search Box (wired to existing ai.js) -->
+      <form id="aiSearchForm" class="hero-search-panel" style="margin-bottom:2.5rem;padding:0.85rem 1rem">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <span style="font-size:1.15rem;color:#39FF14">🔍</span>
+          <input type="text" id="aiSearchInput" class="ai-quick-input" style="font-size:1rem;padding:0.55rem 0"
+            placeholder='Search by name, location or ask AI: "Football turf near Andheri under ₹1200"...'>
+          <button type="submit" class="neon-btn neon-btn-cta" style="padding:0.65rem 1.5rem">Search</button>
+        </div>
+      </form>
+
+      <!-- Existing Turf Grid (populated by /js/turfs.js) -->
       <div id="turfsGrid" class="grid grid-3">
-        <div class="loading-inline"><div class="spinner-sm"></div> Loading turfs...</div>
+        <div class="loading-inline" style="color:#D1D5DB">
+          <div class="spinner-sm"></div> Loading turfs...
+        </div>
       </div>
     </div>
-  </div>
+  </main>
 
-  <footer class="footer">
-    <p>&copy; 2026 TurfBook. All rights reserved.</p>
+  <footer class="home-footer">
+    <div class="home-container">
+      <div class="footer-copy" style="margin-top:0;border-top:none;padding-top:0">
+        &copy; 2026 TurfBooking Tech. All rights reserved.
+      </div>
+    </div>
   </footer>
 
-  <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+  </div>
   <div class="toast-container" id="toastContainer"></div>
 
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/ai.js"></script>
   <script src="/js/turfs.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const navbar = document.getElementById('homeNavbar');
+      const menuToggle = document.getElementById('menuToggle');
+      if (menuToggle) {
+        menuToggle.addEventListener('click', () => navbar.classList.toggle('menu-open'));
+      }
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 30);
+      }, { passive: true });
+
+      const avatarEl = document.getElementById('navUserAvatar');
+      if (avatarEl && typeof Auth !== 'undefined' && Auth.isLoggedIn()) {
+        const user = Auth.getUser();
+        avatarEl.textContent = (user && user.name ? user.name.trim()[0] : 'U').toUpperCase();
+        avatarEl.href = '/account.html';
+      }
+    });
+  </script>
 </body>
+
 </html>

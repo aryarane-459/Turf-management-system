@@ -3,49 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Book Turf — TurfBook</title>
+  <title>Review & Pay — Turfly</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
   <nav class="navbar">
-    <div class="container">
-      <a href="/" class="navbar-brand"><span class="brand-icon">⚽</span> TurfBook</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-      <ul class="navbar-nav" id="navbarNav">
-        <li><a href="/turfs.html" class="nav-link">Browse Turfs</a></li>
-        <li id="navBookings"><a href="/my-bookings.html" class="nav-link">My Bookings</a></li>
-        <li id="navLogout"><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
-      </ul>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;width:100%">
+      <a href="/" class="navbar-brand"><span class="brand-logo-icon">⚽</span> Turfly</a>
+      <div style="font-size:0.9rem;font-weight:600;color:rgba(255,255,255,0.9)">
+        ✕ <a href="/turfs.html" style="color:white;text-decoration:none">Cancel Booking</a>
+      </div>
     </div>
   </nav>
 
-  <div class="page-wrapper">
-    <div class="container" style="max-width:700px">
-      <div class="page-header">
-        <h1>Confirm Booking</h1>
-        <p>Review your selection and confirm your booking</p>
+  <div class="page-wrapper" style="background:#F8FAFC">
+    <div class="container" style="max-width:1100px">
+
+      <!-- Step Progress Bar (Matches Mockup Image 4) -->
+      <div class="step-progress">
+        <div class="step-item completed">
+          <div class="step-number">✓</div>
+          <span>Turf</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item completed">
+          <div class="step-number">✓</div>
+          <span>Slot</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item active">
+          <div class="step-number">3</div>
+          <span>Review & Payment</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item">
+          <div class="step-number">4</div>
+          <span>Confirmation</span>
+        </div>
       </div>
+
+      <h1 style="font-size:2rem;font-weight:800;margin-bottom:1.5rem">Review & Pay</h1>
 
       <div id="bookingContent">
         <div class="loading-inline"><div class="spinner-sm"></div> Loading booking details...</div>
       </div>
+
     </div>
   </div>
 
-  <!-- Confirmation Modal -->
-  <div class="modal-overlay" id="confirmModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>Confirm Booking</h3>
-        <button class="modal-close" id="modalClose">&times;</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-      <div class="modal-footer">
-        <button class="btn btn-ghost" id="modalCancel">Cancel</button>
-        <button class="btn btn-primary" id="modalConfirm">Confirm Booking</button>
-      </div>
+  <footer class="footer" style="background:#024723;color:white;padding:2rem 0;margin-top:3rem">
+    <div class="container text-center" style="font-size:0.85rem;opacity:0.8">
+      &copy; 2026 Turfly Tech. All rights reserved. | Secure encrypted checkout
     </div>
-  </div>
+  </footer>
 
   <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
   <div class="toast-container" id="toastContainer"></div>

@@ -21,6 +21,20 @@ const Auth = {
   clearSession() {
     localStorage.removeItem(this.TOKEN_KEY);
     localStorage.removeItem(this.USER_KEY);
+    sessionStorage.clear();
+  },
+
+  /**
+   * Logout user and redirect to login page.
+   */
+  logout() {
+    this.clearSession();
+    if (window.Toast) {
+      window.Toast.show('Logged out successfully', 'success');
+    }
+    setTimeout(() => {
+      window.location.href = '/login.html';
+    }, 400);
   },
 
   /**
@@ -56,8 +70,8 @@ const Auth = {
       return false;
     }
     if (adminOnly && !this.isAdmin()) {
-      Toast.show('Access denied. Admin privileges required.', 'error');
-      window.location.href = '/';
+      if (window.Toast) window.Toast.show('Access denied. Admin privileges required.', 'error');
+      window.location.href = '/login.html';
       return false;
     }
     return true;
@@ -85,6 +99,7 @@ const Auth = {
       hide('navRegister');
       show('navLogout');
       show('navBookings');
+      show('navAccount');
 
       if (user && user.role === 'admin') {
         show('navAdmin');
@@ -95,23 +110,27 @@ const Auth = {
       show('navRegister');
       hide('navLogout');
       hide('navBookings');
+      hide('navAccount');
       hide('navAdmin');
     }
 
-    // Logout handler
-    const logoutBtn = document.getElementById('logoutBtn');
-    if (logoutBtn) {
-      logoutBtn.addEventListener('click', (e) => {
+    // Attach logout handlers to any logout buttons on the page
+    document.querySelectorAll('#logoutBtn, .logout-btn, [data-action="logout"]').forEach((btn) => {
+      btn.onclick = (e) => {
         e.preventDefault();
-        this.clearSession();
-        Toast.show('Logged out successfully', 'success');
-        setTimeout(() => { window.location.href = '/'; }, 800);
-      });
-    }
+        this.logout();
+      };
+    });
   },
 };
 
-// Auto-update navbar on every page
+// Auto-update navbar & enforce login landing page if unauthenticated on home page
 document.addEventListener('DOMContentLoaded', () => {
   Auth.updateNavbar();
+
+  // If user is on root '/' or '/index.html' and NOT logged in, redirect to login landing page
+  const path = window.location.pathname;
+  if (!Auth.isLoggedIn() && (path === '/' || path === '/index.html')) {
+    window.location.href = '/login.html';
+  }
 });
